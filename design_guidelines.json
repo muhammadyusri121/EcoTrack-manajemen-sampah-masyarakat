@@ -1,0 +1,172 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "EcoTrack",
+      "archetype": "Organic & Earthy",
+      "vibe": "Professional, Clean, Trustworthy, Community-Driven",
+      "principles": [
+        "Fusion: Government reliability meets Startup usability",
+        "Emotion: Calm urgency (Green for action, Earth tones for stability)",
+        "Content: Maps and Data are the heroes",
+        "Texture: Digital paper > Sterile glass"
+      ]
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Outfit, sans-serif",
+        "body": "Plus Jakarta Sans, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "weights": {
+        "headings": "600 (SemiBold) or 300 (Light) - Avoid standard Bold",
+        "body": "400 (Regular), 500 (Medium)"
+      },
+      "scale": {
+        "h1": "text-4xl md:text-6xl tracking-tight leading-none",
+        "h2": "text-3xl md:text-4xl tracking-tight",
+        "h3": "text-2xl font-medium",
+        "body_lg": "text-lg leading-relaxed",
+        "body_base": "text-base leading-relaxed",
+        "caption": "text-xs uppercase tracking-widest font-semibold text-muted-foreground"
+      },
+      "imports": [
+        "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
+      ]
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "DEFAULT": "#065F46",
+          "foreground": "#FFFFFF",
+          "description": "Deep Emerald - Authority, Admin, Primary Actions"
+        },
+        "secondary": {
+          "DEFAULT": "#D1FAE5",
+          "foreground": "#064E3B",
+          "description": "Mint Foam - Secondary buttons, active states"
+        },
+        "accent": {
+          "DEFAULT": "#D97706",
+          "foreground": "#FFFFFF",
+          "description": "Earth Amber - Alerts, Pending Status, Highlights"
+        },
+        "background": {
+          "DEFAULT": "#F9FAFB",
+          "paper": "#FFFFFF",
+          "description": "Warm Gray / Paper White - No sterile blue-whites"
+        },
+        "text": {
+          "primary": "#111827",
+          "secondary": "#4B5563",
+          "muted": "#9CA3AF"
+        },
+        "status": {
+          "success": "#10B981",
+          "warning": "#F59E0B",
+          "error": "#EF4444",
+          "info": "#3B82F6"
+        }
+      },
+      "gradients": {
+        "hero": "bg-gradient-to-br from-emerald-50 to-stone-100",
+        "card_hover": "hover:bg-gradient-to-br hover:from-white hover:to-emerald-50/50"
+      }
+    },
+    "visual_enhancers": {
+      "radius": "rounded-xl",
+      "shadows": {
+        "card": "shadow-[0_2px_8px_rgba(0,0,0,0.04)]",
+        "floating": "shadow-[0_12px_24px_rgba(6,95,70,0.15)]"
+      },
+      "borders": "border border-stone-200",
+      "textures": {
+        "noise": "bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"
+      }
+    },
+    "layout_strategy": {
+      "spacing": {
+        "container_padding": "p-6 md:p-12",
+        "section_gap": "gap-8 md:gap-16",
+        "internal_card_padding": "p-6"
+      },
+      "grids": {
+        "dashboard_admin": "grid grid-cols-1 md:grid-cols-12 gap-6",
+        "dashboard_public": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8",
+        "mobile_list": "flex flex-col gap-4"
+      }
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-8 rounded-full font-medium transition-transform active:scale-95 shadow-lg shadow-emerald-900/20",
+      "secondary": "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50 h-11 px-6 rounded-full font-medium",
+      "ghost": "hover:bg-emerald-50 text-emerald-800 font-medium"
+    },
+    "cards": {
+      "base": "bg-white rounded-2xl border border-stone-100 shadow-sm overflow-hidden relative group",
+      "interactive": "cursor-pointer hover:border-emerald-200 transition-all duration-300 hover:shadow-md"
+    },
+    "inputs": {
+      "base": "h-12 bg-stone-50 border-stone-200 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 rounded-lg transition-all"
+    },
+    "maps": {
+      "container": "w-full h-[400px] rounded-2xl overflow-hidden border border-stone-200 shadow-inner",
+      "marker_style": "Custom SVG markers (Green for Clean, Red for Waste, Blue for Officer)"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_bg": "https://images.unsplash.com/photo-1679409750331-066039993ba3?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "waste_truck": "https://images.pexels.com/photos/11115604/pexels-photo-11115604.jpeg",
+      "officer_avatar": "https://images.pexels.com/photos/6196233/pexels-photo-6196233.jpeg",
+      "map_placeholder": "https://images.unsplash.com/photo-1728989164511-8c21cd7928d8?crop=entropy&cs=srgb&fm=jpg&q=85"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "preferred_set": ["MapPin", "Trash2", "User", "CheckCircle", "Clock", "Truck", "BarChart3", "Menu", "X"]
+    }
+  },
+  "pages_structure": {
+    "landing": {
+      "layout": "Hero with split screen (Text Left, Image Right with organic shape mask)",
+      "sections": ["Hero", "How it Works (Steps)", "Live Stats", "CTA"]
+    },
+    "dashboard_public": {
+      "layout": "Sidebar (Desktop) / Bottom Nav (Mobile)",
+      "features": ["Report Waste Card (Dominant)", "My Reports List", "Community Map"]
+    },
+    "dashboard_officer": {
+      "layout": "Mobile-first vertical stack",
+      "features": ["Current Route Map", "Task List (Swipeable cards)", "Status Toggle"]
+    },
+    "dashboard_admin": {
+      "layout": "Dense Sidebar + Topbar",
+      "features": ["Overview Stats (Bento Grid)", "Live Map (Full height)", "Recent Activity Feed"]
+    }
+  },
+  "instructions_to_main_agent": {
+    "general": [
+      "Use 'Outfit' font for all headings. Import it in index.css.",
+      "Implement the 'Organic & Earthy' color palette exactly. Do not use default Tailwind blues.",
+      "For the Map: Use React-Leaflet. Style the popup to match the card design (rounded-xl, shadow-lg).",
+      "Authentication: Create a clean, centered card layout for Login/Register with a subtle nature background pattern.",
+      "Mobile Responsiveness: The Public and Officer dashboards MUST be optimized for touch (large tap targets, bottom navigation)."
+    ],
+    "specific_files": {
+      "tailwind_config": "Extend the theme with the colors provided in 'colors.palette'. Add the 'noise' texture to background utilities.",
+      "index_css": "Add the Google Fonts import. Set base styles for body to use 'Plus Jakarta Sans'."
+    }
+  },
+  "universal_guidelines": {
+    "do_not": [
+      "Do not use standard 'alert' dialogs. Use custom Shadcn Dialogs.",
+      "Do not use gradients for text.",
+      "Do not make the map full-screen without UI overlays. Always provide context."
+    ],
+    "must_do": [
+      "Add 'data-testid' to all interactive elements.",
+      "Ensure contrast ratios meet WCAG AA (4.5:1) for all text.",
+      "Use 'sonner' for all toast notifications (success/error)."
+    ]
+  }
+}
